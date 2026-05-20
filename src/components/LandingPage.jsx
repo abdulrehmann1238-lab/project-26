@@ -1,14 +1,10 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Cpu, Layers, Shield, Sparkles, RefreshCw, BarChart2, Check, ExternalLink } from 'lucide-react';
+import { ArrowRight, Cpu, Sparkles, RefreshCw, BarChart2, Check } from 'lucide-react';
 
-interface LandingPageProps {
-  onEnterApp: () => void;
-}
-
-export const LandingPage: React.FC<LandingPageProps> = ({ onEnterApp }) => {
+export const LandingPage = ({ onEnterApp }) => {
   const [forecastSpend, setForecastSpend] = useState(80000);
-  const [activeModel, setActiveModel] = useState<'linear' | 'decay' | 'last'>('decay');
+  const [activeModel, setActiveModel] = useState('decay');
 
   const platforms = [
     { name: 'Meta Ads', desc: 'Social Intent Engine', color: 'bg-[#1877F2]/10 text-[#1877F2]' },
@@ -137,7 +133,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onEnterApp }) => {
 
               {/* Attribution selectors */}
               <div className="flex flex-col gap-3 w-full">
-                {(['decay', 'linear', 'last'] as const).map((model) => (
+                {['decay', 'linear', 'last'].map((model) => (
                   <button
                     key={model}
                     onClick={() => setActiveModel(model)}

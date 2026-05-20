@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { 
   AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
   BarChart, Bar, RadialBarChart, RadialBar, Legend, LineChart, Line
@@ -8,16 +8,10 @@ import {
   Laptop, Link2, ChevronRight, Download, MapPin
 } from 'lucide-react';
 import { useMockData } from '../../hooks/useMockData';
-import type { ActiveView } from '../../types/dashboard';
 import confetti from 'canvas-confetti';
 import { motion } from 'framer-motion';
 
-interface SubViewsProps {
-  view: ActiveView;
-  onNavigate: (view: ActiveView) => void;
-}
-
-export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
+export const SubViews = ({ view, onNavigate }) => {
   const {
     isDark, toggleTheme, workspace, setWorkspace, campaigns, insights, 
     alerts, activities, integrations, team, budgetSliders, setBudgetSliders,
@@ -29,13 +23,13 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
   } = useMockData();
 
   // Local state for sliders/inputs
-  const [editingCampaignId, setEditingCampaignId] = useState<string | null>(null);
-  const [editingBudget, setEditingBudget] = useState<number>(0);
-  const [attributionModel, setAttributionModel] = useState<'decay' | 'linear' | 'first' | 'last'>('decay');
+  const [editingCampaignId, setEditingCampaignId] = useState(null);
+  const [editingBudget, setEditingBudget] = useState(0);
+  const [attributionModel, setAttributionModel] = useState('decay');
   const [loadingReport, setLoadingReport] = useState(false);
   const [reportProgress, setReportProgress] = useState(0);
   const [newAlertMetric, setNewAlertMetric] = useState('Cost Per Acquisition (CPA)');
-  const [newAlertOperator, setNewAlertOperator] = useState<'greater_than' | 'less_than'>('greater_than');
+  const [newAlertOperator, setNewAlertOperator] = useState('greater_than');
   const [newAlertThreshold, setNewAlertThreshold] = useState(40);
   const [newAlertChannel, setNewAlertChannel] = useState('Meta Ads');
   
@@ -47,9 +41,6 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
   // Agency margin markups
   const [agencyMargin, setAgencyMargin] = useState(10); // 10% fee
 
-  const COLORS = ['#C5A880', '#1E2D42', '#7C8D80', '#4A6F70', '#E5E4E7'];
-  const RADIAL_COLORS = ['#C5A880', '#1E2D42', '#7C8D80', '#4A6F70'];
-
   const triggerConfetti = () => {
     confetti({
       particleCount: 80,
@@ -59,7 +50,7 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
     });
   };
 
-  const handleApplyInsight = (id: string) => {
+  const handleApplyInsight = (id) => {
     applyInsight(id);
     triggerConfetti();
   };
@@ -84,7 +75,7 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
   };
 
   // Simulated Alert Addition
-  const handleAddAlert = (e: React.FormEvent) => {
+  const handleAddAlert = (e) => {
     e.preventDefault();
     addAlert({
       metric: newAlertMetric,
@@ -404,7 +395,7 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
 
           {/* Attributions model toggles */}
           <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-            {(['decay', 'linear', 'first', 'last'] as const).map((model) => (
+            {['decay', 'linear', 'first', 'last'].map((model) => (
               <button
                 key={model}
                 onClick={() => setAttributionModel(model)}
@@ -454,13 +445,13 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
               <div>
                 <h3 className="font-display font-light text-base mb-4">Verification Ledger</h3>
                 <div className="flex flex-col gap-4 text-xs font-sans">
-                  <div className="p-3 bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1]/40 dark:border-[#3C3C3A]/40 rounded-xs">
+                  <div className="p-3 bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1]/40 dark:border-[#3C3C3A]/40 rounded-xs flex justify-between items-center">
                     <span className="font-mono text-[9px] text-[#A8A6A1] uppercase block">Attribution Mismatch Ratio</span>
                     <div className="font-display text-lg font-light mt-1 text-[#2A2A28] dark:text-[#ECEAE6]">
                       {attributionModel === 'decay' ? '2.1%' : attributionModel === 'linear' ? '4.8%' : '14.5%'}
                     </div>
                   </div>
-                  <div className="p-3 bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1]/40 dark:border-[#3C3C3A]/40 rounded-xs">
+                  <div className="p-3 bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1]/40 dark:border-[#3C3C3A]/40 rounded-xs flex justify-between items-center">
                     <span className="font-mono text-[9px] text-[#A8A6A1] uppercase block">GA4 Session Mappings</span>
                     <div className="font-display text-lg font-light mt-1 text-[#C5A880]">
                       {attributionModel === 'decay' ? '98.2%' : attributionModel === 'linear' ? '92.4%' : '84.0%'}
@@ -979,7 +970,7 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
                     <label className="font-mono text-[9px] text-[#A8A6A1] uppercase">Trigger condition</label>
                     <select 
                       value={newAlertOperator} 
-                      onChange={(e) => setNewAlertOperator(e.target.value as any)}
+                      onChange={(e) => setNewAlertOperator(e.target.value)}
                       className="w-full bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1] dark:border-[#3C3C3A] p-2.5 rounded-xs font-mono text-xs focus:outline-none focus:border-[#C5A880]"
                     >
                       <option value="greater_than">greater than</option>
@@ -1519,7 +1510,7 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
                 </div>
               </div>
 
-              <div className="border-t border-[#FAF9F6] dark:border-[#2B2B29] pt-4 mt-6 text-center font-mono text-[8px] text-[#A8A6A1] uppercase">
+              <div className="border-t border-[#FAF9F6] dark:border-[#2B2B2A] pt-4 mt-6 text-center font-mono text-[8px] text-[#A8A6A1] uppercase">
                 diagnostics panel active
               </div>
             </div>
@@ -1567,11 +1558,11 @@ export const SubViews: React.FC<SubViewsProps> = ({ view, onNavigate }) => {
               <div>
                 <h3 className="font-display font-light text-base mb-6">Blended Retention Indices</h3>
                 <div className="flex flex-col gap-4 font-sans text-xs">
-                  <div className="p-3 bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1]/40 dark:border-[#3C3C3A]/40 rounded-xs">
+                  <div className="p-3 bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1]/40 dark:border-[#3C3C3A]/40 rounded-xs flex justify-between items-center">
                     <span className="font-mono text-[9px] text-[#A8A6A1] uppercase block">Expected Blended CLV</span>
                     <div className="font-display text-lg font-light mt-1 text-[#2A2A28] dark:text-[#ECEAE6]">$482.40</div>
                   </div>
-                  <div className="p-3 bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1]/40 dark:border-[#3C3C3A]/40 rounded-xs">
+                  <div className="p-3 bg-[#FAF9F6] dark:bg-[#121212] border border-[#E7E5E1]/40 dark:border-[#3C3C3A]/40 rounded-xs flex justify-between items-center">
                     <span className="font-mono text-[9px] text-[#A8A6A1] uppercase block">Average Cohort Churn rate</span>
                     <div className="font-display text-lg font-light mt-1 text-[#C5A880]">2.82% / mo</div>
                   </div>

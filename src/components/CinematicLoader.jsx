@@ -1,14 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
-interface CinematicLoaderProps {
-  onComplete: () => void;
-}
-
-export const CinematicLoader: React.FC<CinematicLoaderProps> = ({ onComplete }) => {
+export const CinematicLoader = ({ onComplete }) => {
   const [percent, setPercent] = useState(0);
   const [activeStep, setActiveStep] = useState(0);
-  const [dataStream, setDataStream] = useState<string[]>([]);
+  const [dataStream, setDataStream] = useState([]);
 
   const steps = [
     'INITIALIZING SYSTEM KERNEL',

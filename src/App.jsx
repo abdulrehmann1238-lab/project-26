@@ -1,14 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { MockDataProvider } from './hooks/useMockData';
 import { CinematicLoader } from './components/CinematicLoader';
 import { LandingPage } from './components/LandingPage';
 import { AuthScreen } from './components/AuthScreen';
 import { DashboardShell } from './components/DashboardShell';
 
-type AppState = 'loading' | 'landing' | 'auth' | 'dashboard';
-
 function AppContent() {
-  const [appState, setAppState] = useState<AppState>('loading');
+  const [appState, setAppState] = useState('loading');
 
   return (
     <>

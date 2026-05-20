@@ -1,16 +1,12 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Shield, Lock, LayoutGrid, ArrowRight, RefreshCw, KeyRound, Server } from 'lucide-react';
 import { useMockData } from '../hooks/useMockData';
 
-interface AuthScreenProps {
-  onAuthSuccess: () => void;
-}
-
-export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthSuccess }) => {
-  const { workspace, setWorkspace } = useMockData();
-  const [authStep, setAuthStep] = useState<'login' | 'authenticating' | 'workspace'>('login');
-  const [ssoProvider, setSsoProvider] = useState<string>('');
+export const AuthScreen = ({ onAuthSuccess }) => {
+  const { setWorkspace } = useMockData();
+  const [authStep, setAuthStep] = useState('login');
+  const [ssoProvider, setSsoProvider] = useState('');
   const [customWorkspace, setCustomWorkspace] = useState('');
 
   const workspaces = [
@@ -19,7 +15,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthSuccess }) => {
     { name: 'LVMH Luxe Campaign', desc: 'Ultra-high CPM demographic targeting. Blended metrics verified.', id: 'lvmh', color: 'border-l-4 border-l-stone-400' }
   ];
 
-  const handleSsoClick = (provider: string) => {
+  const handleSsoClick = (provider) => {
     setSsoProvider(provider);
     setAuthStep('authenticating');
     
@@ -29,7 +25,7 @@ export const AuthScreen: React.FC<AuthScreenProps> = ({ onAuthSuccess }) => {
     }, 2200);
   };
 
-  const handleWorkspaceSelect = (wsName: string) => {
+  const handleWorkspaceSelect = (wsName) => {
     setWorkspace(wsName);
     setAuthStep('authenticating');
     

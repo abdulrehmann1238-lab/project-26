@@ -1,26 +1,20 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   BarChart2, Columns, Settings, Sliders, Users, AlertTriangle, Link2, 
-  HelpCircle, RefreshCw, Cpu, Moon, Sun, Search, Bell, ChevronDown, 
-  Layers, Map, Smartphone, LogOut, ShieldAlert, Compass, CheckCircle2, ChevronRight, Terminal, User, Laptop
+  RefreshCw, Cpu, Moon, Sun, Search, Bell, ChevronDown, 
+  Layers, Map, Smartphone, LogOut, ShieldAlert, Compass, ChevronRight, Terminal, Laptop
 } from 'lucide-react';
 import { useMockData } from '../hooks/useMockData';
-import type { ActiveView } from '../types/dashboard';
 import { SubViews } from './views/SubViews';
 import { CommandPalette } from './CommandPalette';
 
-interface DashboardShellProps {
-  onLogout: () => void;
-}
-
-export const DashboardShell: React.FC<DashboardShellProps> = ({ onLogout }) => {
+export const DashboardShell = ({ onLogout }) => {
   const {
-    isDark, toggleTheme, workspace, setWorkspace, campaigns, insights, 
-    alerts, activities, integrations, whiteLabel, isSyncingAll, syncAllCampaigns, 
-    blendedMetrics
+    isDark, toggleTheme, workspace, setWorkspace, insights, 
+    alerts, whiteLabel, isSyncingAll, syncAllCampaigns
   } = useMockData();
 
-  const [activeView, setActiveView] = useState<ActiveView>('overview');
+  const [activeView, setActiveView] = useState('overview');
   const [isCommandOpen, setIsCommandOpen] = useState(false);
   const [isNotificationOpen, setIsNotificationOpen] = useState(false);
   const [isWorkspaceDropdownOpen, setIsWorkspaceDropdownOpen] = useState(false);
@@ -28,7 +22,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ onLogout }) => {
 
   // Keyboard shortcut listener for Ctrl+K / Cmd+K
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKeyDown = (e) => {
       if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
         e.preventDefault();
         setIsCommandOpen(prev => !prev);
@@ -92,7 +86,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ onLogout }) => {
     }
   ];
 
-  const handleCommandSelect = (viewId: ActiveView) => {
+  const handleCommandSelect = (viewId) => {
     if (viewId === 'command-center') {
       setActiveView('command-center');
     } else {
@@ -136,7 +130,7 @@ export const DashboardShell: React.FC<DashboardShellProps> = ({ onLogout }) => {
                 return (
                   <button
                     key={item.id}
-                    onClick={() => setActiveView(item.id as ActiveView)}
+                    onClick={() => setActiveView(item.id)}
                     className={`w-full text-left px-3 py-2 text-xs font-medium rounded-xs flex items-center gap-3 transition-colors ${
                       isActive 
                         ? 'bg-[#C5A880]/15 text-[#C5A880]' 

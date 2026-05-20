@@ -1,21 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Search, Hash, ArrowUp, ArrowDown, CornerDownLeft } from 'lucide-react';
-import type { ActiveView } from '../types/dashboard';
 
-interface CommandPaletteProps {
-  isOpen: boolean;
-  onClose: () => void;
-  onSelectView: (view: ActiveView) => void;
-}
-
-interface CommandItem {
-  id: ActiveView;
-  title: string;
-  category: 'Telemetry Core' | 'Analytics & ROAS' | 'Controls & Tickers' | 'Administration & Customization' | 'Specialty Modes';
-  desc: string;
-}
-
-const commands: CommandItem[] = [
+const commands = [
   { id: 'overview', title: 'Executive Overview', category: 'Telemetry Core', desc: 'Consolidated high-level agency analytics card deck' },
   { id: 'campaigns', title: 'Campaign Analytics', category: 'Telemetry Core', desc: 'Detailed media buying data grid of active ads' },
   { id: 'attribution', title: 'Cross-Platform Attribution', category: 'Telemetry Core', desc: 'Multi-touch models verification matrix (Time Decay, etc.)' },
@@ -48,11 +34,11 @@ const commands: CommandItem[] = [
   { id: 'mobile-preview', title: 'Interactive Mobile Phone Preview', category: 'Specialty Modes', desc: 'Floating side-by-side active mobile frame simulator' }
 ];
 
-export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onSelectView }) => {
+export const CommandPalette = ({ isOpen, onClose, onSelectView }) => {
   const [search, setSearch] = useState('');
   const [activeIndex, setActiveIndex] = useState(0);
-  const inputRef = useRef<HTMLInputElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef(null);
+  const containerRef = useRef(null);
 
   useEffect(() => {
     if (isOpen) {
@@ -70,7 +56,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
 
   // Keyboard navigation
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const handleKeyDown = (e) => {
       if (!isOpen) return;
 
       if (e.key === 'ArrowDown') {
